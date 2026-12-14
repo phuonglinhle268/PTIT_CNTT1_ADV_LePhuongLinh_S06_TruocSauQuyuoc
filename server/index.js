@@ -3,6 +3,7 @@ import {db} from './db.js';
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
+const CURRENT_USER = 'Nam';
 
 const send = (response, status, body) => {
   response.writeHead(status, {'content-type': 'application/json; charset=utf-8'});
@@ -157,6 +158,9 @@ createServer(async (request, response) => {
       .get(bookingId);
     if (!existing) {
       return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+    }
+    if (existing.owner !== CURRENT_USER) {
+      return send(response, 403, {error: 'Bạn không có quyền hủy lịch của người khác'});
     }
     if (existing.status !== 'cancelled') {
       db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);

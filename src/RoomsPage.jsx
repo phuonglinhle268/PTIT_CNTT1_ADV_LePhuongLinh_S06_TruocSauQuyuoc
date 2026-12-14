@@ -1,8 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {DEFAULT_ROOMS_DATE, formatDateVN} from './date.js';
 
-export default function RoomsPage({onBookRoom}) {
-  const [date, setDate] = useState(DEFAULT_ROOMS_DATE);
+export default function RoomsPage({date = DEFAULT_ROOMS_DATE, onChangeDate, onBookRoom}) {
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -60,7 +59,7 @@ export default function RoomsPage({onBookRoom}) {
             aria-label="Chọn ngày xem phòng họp"
             value={date}
             onChange={(event) => {
-              if (event.target.value) setDate(event.target.value);
+              if (event.target.value) onChangeDate?.(event.target.value);
             }}
           />
         </label>

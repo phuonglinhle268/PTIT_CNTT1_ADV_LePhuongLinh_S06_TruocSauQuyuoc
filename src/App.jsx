@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import BookingForm from './BookingForm.jsx';
 import RoomsPage from './RoomsPage.jsx';
 import MyBookingsPage from './MyBookingsPage.jsx';
-import {DEFAULT_BOOKING_DATE} from './date.js';
+import {DEFAULT_BOOKING_DATE, DEFAULT_ROOMS_DATE} from './date.js';
 
 const NAV_ITEMS = [
   {id: 'booking', hash: '#dat-phong', label: 'Đặt phòng'},
@@ -17,6 +17,7 @@ function getTabFromHash(hash) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(() => getTabFromHash(window.location.hash));
+  const [roomsDate, setRoomsDate] = useState(DEFAULT_ROOMS_DATE);
   const [bookingPrefill, setBookingPrefill] = useState({
     roomId: '1',
     date: DEFAULT_BOOKING_DATE,
@@ -83,7 +84,9 @@ export default function App() {
             prefillVersion={bookingPrefill.version}
           />
         )}
-        {activeTab === 'rooms' && <RoomsPage onBookRoom={handleBookRoom} />}
+        {activeTab === 'rooms' && (
+          <RoomsPage date={roomsDate} onChangeDate={setRoomsDate} onBookRoom={handleBookRoom} />
+        )}
         {activeTab === 'my-bookings' && <MyBookingsPage />}
       </main>
     </div>
